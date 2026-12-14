@@ -102,6 +102,15 @@ nav{justify-content:center;flex-wrap:wrap;overflow:visible}
 #wx,#sp{grid-template-columns:repeat(3,1fr)}
 }
 .todo.ok{background:var(--gr)}
+@media(min-width:700px){
+#t-fly.on,#t-food.on,#t-stay.on,#t-note.on,#wx,#sp{align-items:stretch;gap:0 20px}
+#t-fly.on>.card,#t-food.on>.card,#t-stay.on>.card,#t-note.on>.card,#wx>.card,#sp>.card{margin:0 0 20px;display:flex;flex-direction:column}
+.card>.bt,.card>div[style*="margin-top:6px"]:not(.tip),.card>div[style*="margin-top:8px"]:not(.tip){margin-top:auto !important;padding-top:10px}
+#t-food.on>.card>.ph,#t-stay.on>.card>.ph,#sp>.card>.ph,#sp>.card>.eb,#t-food.on>.card>.eb{width:100%;height:180px;max-height:none;object-fit:cover;flex:none}
+#t-fly.on>.card .big,#wx>.card .big{white-space:nowrap}
+#wx .tip{margin:0 0 16px}
+.sh{margin:22px 2px 12px}
+}
 </style>
 </head>
 <body>
