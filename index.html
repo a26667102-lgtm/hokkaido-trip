@@ -69,7 +69,7 @@ label.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--co)}
 .mp{width:100%;height:260px;border:3px solid var(--ink);border-radius:18px;margin-top:10px;background:var(--bg)}
 .nt{margin:6px 0 0;padding-left:20px;font-size:14px}
 .bd .ph{max-height:170px;margin:0 0 6px}
-header{display:flex;flex-direction:column;min-height:410px;padding:10px 16px 14px;border-bottom:0;border-radius:0}
+header{display:flex;flex-direction:column;min-height:410px;min-height:calc(190px + min(100vw,560px)*0.525);padding:10px 16px 14px;border-bottom:0;border-radius:0}
 .sc{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:0}
 .ht,.hb{position:relative;z-index:1}
 .hb{margin-top:auto}
@@ -80,37 +80,7 @@ header{display:flex;flex-direction:column;min-height:410px;padding:10px 16px 14p
 .chs span{padding:2px 10px;font-size:13px}
 .ht{padding-top:4px}
 .sc{overflow:visible}
-@media(min-width:700px){
-body{max-width:none}
-header{min-height:450px;padding-top:20px}
-header h1{font-size:38px}
-header p{font-size:17px}
-.ht .cd{max-width:520px;margin-left:auto;margin-right:auto}
-.sc{width:520px;height:273px;left:50%;transform:translateX(-50%)}
-.hb{margin-bottom:6px}
-main{max-width:1120px;margin:0 auto;padding:6px 24px 30px}
-nav{justify-content:center;flex-wrap:wrap;overflow:visible}
-#t-fly.on,#t-food.on,#t-stay.on,#t-note.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:0 18px;align-items:start}
-#wx,#sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 18px;align-items:start}
-#wx .tip{grid-column:1/-1}
-.sh{grid-column:1/-1}
-#t-plan{max-width:860px;margin:0 auto}
-.bd .ph{max-height:220px}
-}
-@media(min-width:1100px){
-#t-fly.on,#t-food.on,#t-stay.on,#t-note.on{grid-template-columns:repeat(3,1fr)}
-#wx,#sp{grid-template-columns:repeat(3,1fr)}
-}
 .todo.ok{background:var(--gr)}
-@media(min-width:700px){
-#t-fly.on,#t-food.on,#t-stay.on,#t-note.on,#wx,#sp{align-items:stretch;gap:0 20px}
-#t-fly.on>.card,#t-food.on>.card,#t-stay.on>.card,#t-note.on>.card,#wx>.card,#sp>.card{margin:0 0 20px;display:flex;flex-direction:column}
-.card>.bt,.card>div[style*="margin-top:6px"]:not(.tip),.card>div[style*="margin-top:8px"]:not(.tip){margin-top:auto !important;padding-top:10px}
-#t-food.on>.card>.ph,#t-stay.on>.card>.ph,#sp>.card>.ph,#sp>.card>.eb,#t-food.on>.card>.eb{width:100%;height:180px;max-height:none;object-fit:cover;flex:none}
-#t-fly.on>.card .big,#wx>.card .big{white-space:nowrap}
-#wx .tip{margin:0 0 16px}
-.sh{margin:22px 2px 12px}
-}
 </style>
 </head>
 <body>
@@ -177,12 +147,12 @@ s:[["09:30","🧳","大廳集合退房","帶行李箱辦理退房，出發","","
 ["20:00","🚶","平和通買物公園","回飯店休息；可散步感受雪祭氛圍，串鳥、24 小時賣場可買宵夜","北海道旭川市平和通買物公園","自由活動","","平和通買物公園","s"]]},
 {c:"#F6D27A",d:"2/10（三）",t:"雪上玩樂行",h:"Sapporo Grand Hotel",ha:"北海道札幌市中央區北1條西4丁目",
 r:["OMO7旭川","白金青い池","白ひげの滝","富良野 Snow Land","サッポロ グランドホテル"],
-n:["早上帶行李箱到大廳，辦理退房","白金青池、白鬚瀑布各停留約 30 分，不去的可留在車上","Ferme La Terre 11:50 已預訂","Snow Land 16:00 閉門","結束包車後整理行李","last night 自由活動，一蘭 24 小時營業"],
-s:[["09:30","🧳","大廳集合退房","帶行李箱辦理退房，出發","","","車程約 1 小時到白金青池","","m"],
-["10:30","💧","白金青池","不去的可留在車上","北海道上川郡美瑛町白金","約 30 分","車程約 5 分","白金青い池","s"],
-["11:00","❄️","白鬚瀑布","不去的可留在車上","北海道上川郡美瑛町白金","約 30 分","前往 Ferme La Terre（美瑛）","白ひげの滝","s"],
-["11:50","🍽️","Ferme La Terre","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）11:50｜美瑛丘陵上的夢幻雪景餐廳","北海道上川郡美瑛町（美瑛丘陵）","自由安排","前往富良野 Snow Land","Ferme La Terre 美瑛","f"],
-["14:00","🛷","富良野 Snow Land","雪上摩托車、香蕉船、雪板；16 點閉門","北海道富良野市","約 2 小時（16:00 前）","16:30 出發，車程約 2 小時到札幌","富良野 Snow Land","s"],
+n:["早上帶行李箱到大廳，辦理退房","白金青池、白鬚瀑布各停留約 30 分，不去的可留在車上","Ferme La Terre 11:30 到（已預訂）","Snow Land 13:50 一定要到（16:00 閉門）","結束包車後整理行李","last night 自由活動，一蘭 24 小時營業"],
+s:[["09:00","🧳","大廳集合退房","帶行李箱辦理退房，9 點出發","","","車程約 1 小時到白金青池","","m"],
+["10:00","💧","白金青池","不去的可留在車上","北海道上川郡美瑛町白金","約 30 分","車程約 5 分","白金青い池","s"],
+["10:30","❄️","白鬚瀑布","不去的可留在車上","北海道上川郡美瑛町白金","約 30 分","前往 Ferme La Terre（美瑛）","白ひげの滝","s"],
+["11:30","🍽️","Ferme La Terre","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）11:30｜美瑛丘陵上的夢幻雪景餐廳","北海道上川郡美瑛町（美瑛丘陵）","自由安排","前往富良野 Snow Land","Ferme La Terre 美瑛","f"],
+["13:50","🛷","富良野 Snow Land","13:50 一定要到！雪上摩托車、香蕉船、雪板；16 點閉門","北海道富良野市","約 2 小時（16:00 前）","16:30 出發，車程約 2 小時到札幌","富良野 Snow Land","s"],
 ["傍晚","🏨","Sapporo Grand Hotel","check in 休息，結束包車","北海道札幌市中央區北1條西4丁目","休息","走路約 10 分鐘到德壽","サッポロ グランドホテル","s"],
 ["19:00","🥩","德壽燒肉 札幌車站前店","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）19:00｜走路約 10 分鐘","","自由安排","","Yakiniku Tokuju 札幌駅前店","f"],
 ["晚上","🚉","札幌駅前散步","吃完散步、車站前拍照；回飯店休息，整理行李","札幌駅前","自由活動","","札幌駅","s"],
@@ -241,7 +211,7 @@ var R=[["2/6","午餐","機場拉麵街","新千歳空港 ラーメン道場","�
 ["2/8","19:15","禪壽喜燒（牛しゃぶ 牛すき 禅）","牛しゃぶ 牛すき 禅 札幌","請以 Google 地圖為準","待確認","牛しゃぶしゃぶ、牛すき燒（壽喜燒）","預訂成功，用餐約 120 分鐘，吃完可到樓上搭摩天輪","🍲"],
 ["2/9","14:20","かに太郎（蟹太郎）","かに太郎 旭川","請以 Google 地圖為準","待確認","螃蟹料理（依當日供應）","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/9（二）14:20","🦀"],
 ["2/9","晚上","串鳥／旭橋市集點心","串鳥 旭川","請以 Google 地圖為準","待確認","烤雞串、市集點心","自由活動，24 小時賣場可買宵夜","🍢"],
-["2/10","11:50","Ferme La Terre","Ferme La Terre 美瑛","請以 Google 地圖為準","待確認","請以店家菜單為準","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）11:50｜美瑛丘陵上的夢幻雪景餐廳","🍽️"],
+["2/10","11:30","Ferme La Terre","Ferme La Terre 美瑛","請以 Google 地圖為準","待確認","請以店家菜單為準","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）11:30｜美瑛丘陵上的夢幻雪景餐廳","🍽️"],
 ["2/10","19:00","德壽燒肉 札幌車站前店","Yakiniku Tokuju 札幌駅前店","請以 Google 地圖為準","待確認","燒肉","<span class='todo ok'>已預訂</span> 13 大 2 小｜2/10（三）19:00｜走路約 10 分鐘","🥩"],
 ["2/10","夜間","一蘭拉麵","一蘭 札幌","24 小時營業","待確認","豚骨拉麵","last night 自由活動","🍜"]];
 $("t-food").innerHTML=R.map(function(r,i){return '<div class="card '+["g","y","r"][i%3]+'">'+(PH[r[2]]?'<img class="ph" alt="" src="'+PH[r[2]]+'">':'')+'<div class="lab">'+r[0]+'・'+r[1]+'</div><h3>'+r[2]+'</h3><div class="sub">🕒 營業時間：'+r[4]+'</div><div class="sub">💴 價格區間：'+r[5]+'</div><div class="sub">⭐ 推薦餐點：'+r[6]+'</div>'+(r[7]?'<div class="tip">'+r[7]+'</div>':'')+btns(r[3])+'</div>'}).join('');
