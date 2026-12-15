@@ -87,6 +87,9 @@ header{display:flex;flex-direction:column;min-height:410px;min-height:calc(190px
 .sc2 .eb{height:70px;font-size:34px;margin-bottom:6px;letter-spacing:0}
 .sc2 img{width:100%;height:120px;object-fit:cover;border:3px solid var(--ink);border-radius:12px;margin-bottom:6px;display:block}
 .sc2 b{font-size:14px;display:block;font-weight:400}
+div.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}
+div.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--co)}
+.ck img{width:56px;height:56px;object-fit:cover;border:3px solid var(--ink);border-radius:10px;flex:none}
 </style>
 </head>
 <body>
@@ -247,28 +250,73 @@ var EM={"諏訪神社":"⛩️","藻岩山夜景":"🌃🚡","定山溪雪景泛
 var SPC={g:"#B9DAA5",y:"#F6D27A",r:"#F2A497",p:"#A8D3E6"};
 $("t-spot").innerHTML='<div id="sp">'+SPOTS.map(function(p){return '<div class="card" style="background:'+SPC[p[4]]+'">'+(PH[p[2]]?'<img class="ph" alt="" style="object-position:'+(PP[p[2]]||'50% 50%')+'" src="'+PH[p[2]]+'">':'<div class="eb">'+(EM[p[2]]||"📍")+'</div>')+'<div class="lab">'+p[0]+'・'+p[1]+'</div><h3>'+p[2]+'</h3><div class="sub">'+p[3]+'</div><div style="margin-top:6px"><a href="'+map(p[2]+" 北海道")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('')+'</div>';
 var SN=[
-{t:"🍪 六花亭",c:"r",i:[["冰點下41℃","","六花亭"],["萊姆葡萄餅乾","","六花亭"],["草莓巧克力","","六花亭"],["酒糖","","六花亭"],["雪の大地","小樽店","六花亭小樽店"]]},
-{t:"🍎 札幌農學校",c:"y",i:[["牛奶餅乾","","札幌農學校"],["起司蛋糕","","札幌農學校"],["蘋果塔","","札幌農學校"]]},
-{t:"🍰 柳月",c:"g",i:[["年輪蛋糕","","柳月"],["紅豆奶油夾心餅乾","","柳月"]]},
-{t:"🎁 其他伴手禮",c:"",i:[["白色戀人","",""],["Royce’ 生巧克力","需保冷手提",""],["美瑛 雙層奶油起司夾心餅乾","第五天（2/10）午餐地點限定","午餐地點"],["HORI 夕張哈密瓜果凍","",""],["SNOW 起司蛋糕","",""],["薯條三兄弟","",""],["北海道限定零食","Pocky、品客洋芋片、Pretz",""]]},
-{t:"⛩️ 小樽與北海道神宮",c:"r",i:[["いか太郎 魷魚絲","","小樽"],["北海道神宮 梅酒、福餅","梅酒不會直接擺出來，要直接問","北海道神宮"]]},
+{t:"🍪 六花亭",c:"r",i:[["冰點下41℃","","六花亭（小樽運河店、機場）"],["萊姆葡萄餅乾","","六花亭（小樽運河店、機場）"],["草莓巧克力","","六花亭（小樽運河店、機場）"],["酒糖","","六花亭（小樽運河店、機場）"],["雪の大地","小樽店","六花亭小樽店"]]},
+{t:"🍎 札幌農學校",c:"y",i:[["牛奶餅乾","","札幌農學校（機場 2F）"],["起司蛋糕","","札幌農學校（機場 2F）"],["蘋果塔","","札幌農學校（機場 2F）"]]},
+{t:"🍰 柳月",c:"g",i:[["年輪蛋糕","","柳月（機場 三方六studio）"],["紅豆奶油夾心餅乾","","柳月（機場 三方六studio）"]]},
+{t:"🎁 其他伴手禮",c:"",i:[["白色戀人","","機場"],["Royce’ 生巧克力","需保冷手提","機場 ROYCE’"],["美瑛 雙層奶油起司夾心餅乾","第五天（2/10）午餐地點限定","午餐地點"],["HORI 夕張哈密瓜果凍","",""],["SNOW 起司蛋糕","","機場 2F、大丸札幌店 B1"],["薯條三兄弟","","機場 Calbee+ 2F"],["北海道限定零食","Pocky、品客洋芋片、Pretz",""]]},
+{t:"⛩️ 小樽與北海道神宮",c:"r",i:[["いか太郎 魷魚絲","","小樽 堺町通"],["北海道神宮 梅酒、福餅","梅酒不會直接擺出來，要直接問","北海道神宮"]]},
 {t:"🏪 便利商店",c:"y",i:[["布丁","","全家"],["仙貝","","全家"],["漢堡排（含牛肉）","","7-11"],["鐵板燒起司夾心漢堡排（含牛肉）","","7-11"],["氣球布丁","","Seicomart"]]}
 ];
 var snSaved={},snCus=[];try{snSaved=JSON.parse(localStorage.getItem("hk-sn2")||"{}");snCus=JSON.parse(localStorage.getItem("hk-sn-c2")||"[]")}catch(e){}
-function snSave(){try{localStorage.setItem("hk-sn2",JSON.stringify(snSaved));localStorage.setItem("hk-sn-c2",JSON.stringify(snCus))}catch(e){}}
+function snSave(){try{localStorage.setItem("hk-sn2",JSON.stringify(snSaved));localStorage.setItem("hk-sn-c2",JSON.stringify(snCus));snMsg=""}catch(e){snMsg="儲存空間不足，最後一張照片可能沒有存下來"}}
 var snView="list";
 var SE={"冰點下41℃":"🧊","萊姆葡萄餅乾":"🍪","草莓巧克力":"🍓","酒糖":"🍬","雪の大地":"❄️","牛奶餅乾":"🥛","起司蛋糕":"🧀","蘋果塔":"🍎","年輪蛋糕":"🍰","紅豆奶油夾心餅乾":"🍪","白色戀人":"🍫","Royce’ 生巧克力":"🍫","美瑛 雙層奶油起司夾心餅乾":"🧀","HORI 夕張哈密瓜果凍":"🍈","SNOW 起司蛋糕":"🧀","薯條三兄弟":"🥔","北海道限定零食":"🍿","いか太郎 魷魚絲":"🦑","北海道神宮 梅酒、福餅":"🍶","布丁":"🍮","仙貝":"🍘","漢堡排（含牛肉）":"🍔","鐵板燒起司夾心漢堡排（含牛肉）":"🍔","氣球布丁":"🎈"};
 function snPic(){var h='<div class="sg">';SN.forEach(function(g){h+='<div class="sgt">'+g.t+'</div>';g.i.forEach(function(n){var p=PH[n[0]];h+='<div class="sc2">'+(p?'<img alt="" src="'+p+'">':'<div class="eb">'+(SE[n[0]]||"🍬")+'</div>')+'<b>'+n[0]+'</b>'+(n[2]?'<div class="sub">買：'+n[2]+'</div>':'')+'</div>'})});$("snb").innerHTML=h+'</div>'}
-function snDraw(){if(snView=="pic")snPic();else if(snView=="mine")snMine();else snList()}
+function snDraw(){if(snView=="pic")snPic();else if(snView=="mine")snMine();else if(snView=="place")snPlace();else if(snView=="team")snTeam();else snList()}
+var FB_URL="";
+var snName="";try{snName=localStorage.getItem("hk-name")||""}catch(e){}
+var snShared={},snErr="";
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fb(path,method,body){return fetch(FB_URL.replace(/\/$/,"")+path+".json",{method:method||"GET",body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function snTeamList(){var el=$("snt");if(!el)return;var ks=Object.keys(snShared).sort(function(a,b){return (snShared[a].t||0)-(snShared[b].t||0)});
+var done=ks.filter(function(k){return snShared[k].d}).length;
+el.innerHTML=(snErr?'<div class="tip">'+esc(snErr)+'</div>':'')+(ks.length?'<div class="sub">已買 '+done+' / '+ks.length+'</div>'+ks.map(function(k){var c=snShared[k];return '<label class="ck"><input type="checkbox" data-tk="'+esc(k)+'"'+(c.d?' checked':'')+'><span>'+esc(c.n)+(c.q?'（'+esc(c.q)+'）':'')+' <span class="sub">'+(c.by?esc(c.by)+' 加入':'')+(c.d&&c.dby?'｜'+esc(c.dby)+' 已買':'')+'</span> <a href="#" data-tdel="'+esc(k)+'">刪除</a></span></label>'}).join(''):'<div class="sub">還沒有項目，先加一個吧。</div>')}
+function snPull(){if(!FB_URL||snView!="team")return;fb("/snack").then(function(d){snShared=d||{};snErr="";snTeamList()}).catch(function(){snErr="目前無法連線，稍後會自動重試";snTeamList()})}
+function snTeam(){if(!FB_URL){$("snb").innerHTML='<div class="card"><h3>👥 共用清單</h3><div class="sub">這個頁面還沒有設定同步功能。</div></div>';return}
+$("snb").innerHTML='<div class="card"><h3>👥 共用採購清單</h3><div class="sub">大家看到的是同一份，新增、勾選、刪除約 5 秒內同步。</div><div class="bt"><input id="snn" type="text" placeholder="你的名字（會顯示在項目旁）" value="'+esc(snName)+'" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"></div><div id="snt"></div></div><div class="card y"><h3>＋ 新增項目</h3><div class="bt"><input id="sni2" type="text" placeholder="想買的東西" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"><input id="snq2" type="text" placeholder="數量／備註（選填）" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"><a href="#" id="snad">加入</a></div></div>';snTeamList();snPull()}
+function snTeamAdd(){var n=$("sni2").value.trim();if(!n)return;var it={n:n,q:$("snq2").value.trim(),by:snName,d:false,t:Date.now()};fb("/snack","POST",it).then(function(r){snShared[r.name]=it;snErr="";$("sni2").value="";$("snq2").value="";snTeamList()}).catch(function(){snErr="新增失敗，請確認網路後再試";snTeamList()})}
+function snTeamToggle(k,v){if(snShared[k]){snShared[k].d=v;snShared[k].dby=v?snName:""}fb("/snack/"+k,"PATCH",{d:v,dby:v?snName:""}).catch(function(){snErr="更新失敗，請確認網路後再試";snTeamList()})}
+function snTeamDel(k){delete snShared[k];snTeamList();fb("/snack/"+k,"DELETE").catch(function(){snErr="刪除失敗，請確認網路後再試";snTeamList()})}
+setInterval(snPull,5000);
+var PL=[
+{t:"2/6　札幌市區（飯店周邊）",c:"g",s:[
+{n:"狸小路商店街的伴手禮店",a:"札幌市中央區南2・3條（飯店步行約 1 分鐘）",h:"各店不同",b:"六花亭、札幌農學校、ROYCE’、薯條三兄弟等品牌的店家，是否有店以現場為準",q:"狸小路商店街"},
+{n:"便利商店（全家／7-11／Seicomart）",a:"飯店附近一帶",h:"多為 24 小時",b:"布丁、仙貝、7-11 兩款漢堡排（含牛肉）、Seicomart 氣球布丁",q:"セイコーマート 札幌 大通"}]},
+{t:"2/8　北海道神宮",c:"y",s:[
+{n:"神宮茶屋（六花亭 神宮茶屋店）",a:"札幌市中央區宮ヶ丘474，西駐車場側入口",h:"神宮境內冬季約 7:00～16:00，請出發前確認",b:"福餅（現烤，店內享用或外帶）。梅酒「神宮の梅」不會擺出來，要直接問",q:"神宮茶屋 北海道神宮"}]},
+{t:"2/8　小樽・堺町通",c:"r",s:[
+{n:"六花亭 小樽運河店",a:"小樽市堺町7-22",h:"10:00～18:00，無休",b:"萊姆葡萄奶油夾心餅、草莓巧克力、酒糖、雪の大地。1 樓買、2 樓休息區可享用；有免稅，需帶護照，門檻以店家為準",q:"六花亭 小樽運河店"},
+{n:"いか太郎本舗",a:"小樽市堺町6-4（堺町通）",h:"請出發前確認",b:"手烤魷魚絲（さきいか），常賣完，看到就買",q:"いか太郎本舗 小樽"}]},
+{t:"2/9　砂川 Highway 休息站",c:"y",s:[
+{n:"砂川 Highway 休息站",a:"道央自動車道 砂川 SA（Highway Oasis）",h:"11:00 抵達，停留約 1 小時",b:"上廁所、買零食，北海道限定零食也可以順便找",q:"砂川ハイウェイオアシス"}]},
+{t:"2/10　美瑛（午餐地點）",c:"g",s:[
+{n:"Ferme La Terre 美瑛",a:"北海道上川郡美瑛町（美瑛丘陵）",h:"11:30 午餐，已預訂",b:"美瑛雙層奶油起司夾心餅乾（午餐地點限定）",q:"Ferme La Terre 美瑛"}]},
+{t:"2/10　札幌車站前",c:"r",s:[
+{n:"SNOW CHEESE 大丸札幌店",a:"大丸札幌店 地下1F（ほっぺタウン內，緊鄰 JR 札幌站）",h:"10:00～20:00，無休",b:"SNOW 起司點心，常大排長龍；2/10 晚餐 19:00 後可能來不及，不行就留到 2/11 機場買",q:"SNOW CHEESE 大丸札幌"},
+{n:"JR 札幌站的伴手禮區",a:"札幌車站（晚餐後散步可順路）",h:"請出發前確認",b:"柳月あんバタサン等；時間不夠就留到機場買",q:"JR札幌駅 お土産"}]},
+{t:"2/11　新千歲機場 國內線航廈",c:"y",s:[
+{n:"札幌農學校",a:"國內線航廈 2F",h:"9:00～20:00",b:"牛奶餅乾、現烤酪農起司蛋糕、現烤蘋果塔（機場店現烤，常排隊）",q:"札幌農學校 新千歳空港"},
+{n:"柳月 三方六studio",a:"國內線航廈 2F",h:"8:00～20:00",b:"三方六（年輪蛋糕）、あんバタサン（紅豆奶油夾心餅乾）",q:"柳月 三方六studio 新千歳空港"},
+{n:"ROYCE’ 新千歲機場店／ROYCE’ Chocolate World",a:"2F 出發大廳；Chocolate World 在 3F 連絡通道",h:"2F 約 8:00～19:30",b:"生巧克力（需保冷，請手提）",q:"ROYCE 新千歳空港"},
+{n:"Calbee+",a:"國內線航廈 2F",h:"8:00～20:00",b:"薯條三兄弟（じゃがポックル）",q:"Calbee+ 新千歳空港"},
+{n:"SNOW CHEESE",a:"國內線航廈 2F，安檢前",h:"8:00～20:00",b:"起司點心（清單裡的 SNOW 起司蛋糕）",q:"SNOW CHEESE 新千歳空港"},
+{n:"六花亭／白色戀人（石屋製菓）",a:"國內線航廈 2F",h:"各店不同",b:"萊姆葡萄奶油夾心餅、草莓巧克力、白色戀人，機場也買得到",q:"六花亭 新千歳空港"},
+{n:"其他：HORI 夕張哈密瓜果凍、冰點下41℃、北海道限定 Pocky／品客／Pretz",a:"機場伴手禮區、超市或藥妝店",h:"—",b:"我沒查到固定店家，有看到就買",q:""}]}
+];
+function snPlace(){var h='<div class="card"><div class="sub">依照我們去的地點整理，營業時間和位置來自官方網站與旅遊資訊，出發前請以 Google 地圖確認。</div></div>';
+h+=PL.map(function(p){return '<div class="card '+p.c+'"><h3>'+p.t+'</h3>'+p.s.map(function(x){return '<div style="border-top:2px dashed #3E3A39;padding:6px 0"><b>'+x.n+'</b><div class="sub">📍 '+x.a+(x.h&&x.h!="—"?'｜🕒 '+x.h:'')+'</div><div>買：'+x.b+'</div>'+(x.q?'<div class="bt"><a href="'+map(x.q)+'" target="_blank" rel="noopener">📍 地圖</a></div>':'')+'</div>'}).join('')+'</div>'}).join('');
+$("snb").innerHTML=h}
+var snPend="",snPickIdx=-1,snMsg="";
+function snImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(360,im.width),h=Math.round(im.height*w/im.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);cb(c.toDataURL("image/jpeg",0.7))};im.onerror=function(){cb("")};im.src=r.result};r.readAsDataURL(file)}
 function snMine(){var done=snCus.filter(function(c){return c.d}).length;
-var h='<div class="card"><h3>✏️ 我的採購清單</h3><div class="sub">自己記錄想買的東西，只存在你自己的手機，不會和別人同步。已買 '+done+' / '+snCus.length+'</div>'+snCus.map(function(c,i){return '<label class="ck"><input type="checkbox" data-ci="'+i+'"'+(c.d?' checked':'')+'><span>'+c.n+(c.q?'（'+c.q+'）':'')+' <a href="#" data-del="'+i+'">刪除</a></span></label>'}).join('')+'</div><div class="card y"><h3>＋ 新增項目</h3><div class="bt"><input id="sni" type="text" placeholder="想買的東西" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"><input id="snq" type="text" placeholder="數量／備註（選填）" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"><a href="#" id="sna">加入</a></div></div>';
+var h='<div class="card"><h3>✏️ 我的採購清單</h3><div class="sub">自己記錄想買的東西，可以附照片，只存在你自己的手機，不會和別人同步。已買 '+done+' / '+snCus.length+'</div>'+(snMsg?'<div class="tip">'+snMsg+'</div>':'')+snCus.map(function(c,i){return '<div class="ck"><input type="checkbox" data-ci="'+i+'"'+(c.d?' checked':'')+'>'+(c.p?'<img alt="" src="'+c.p+'">':'')+'<span>'+c.n+(c.q?'（'+c.q+'）':'')+'<br><a href="#" data-pi="'+i+'">'+(c.p?'換照片':'📷 加照片')+'</a>｜<a href="#" data-del="'+i+'">刪除</a></span></div>'}).join('')+'<input id="snpi" type="file" accept="image/*" style="display:none"></div><div class="card y"><h3>＋ 新增項目</h3><div class="bt"><input id="sni" type="text" placeholder="想買的東西" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"><input id="snq" type="text" placeholder="數量／備註（選填）" style="border:3px solid #3E3A39;border-radius:99px;padding:4px 12px;font-family:inherit;font-size:14px;background:#FFFCF6;color:#3E3A39;min-width:0;flex:1 1 130px"></div><div class="bt"><label style="border:3px solid #3E3A39;border-radius:99px;padding:3px 12px;font-size:14px;background:#F6D27A;cursor:pointer">📷 選照片（選填）<input id="snp" type="file" accept="image/*" style="display:none"></label><span id="snpv">'+(snPend?'<img alt="" src="'+snPend+'" style="width:40px;height:40px;object-fit:cover;border:3px solid #3E3A39;border-radius:8px">':'')+'</span><a href="#" id="sna">加入</a></div></div>';
 $("snb").innerHTML=h}
 function snList(){var h='<div class="card y"><h3>🗓 採購時間建議</h3><ul class="nt"><li>2/8 北海道神宮：梅酒、福餅（梅酒要直接問店員）</li><li>2/8 小樽：いか太郎 魷魚絲、六花亭小樽店，買完回飯店放（行程已排）</li><li>2/10 午餐地點：美瑛雙層奶油起司夾心餅乾（限定）</li><li>隨時：全家、7-11、Seicomart 便利商店</li><li>2/11 機場：國內線逛街 13:30～15:50，以及櫃台報到後的免稅店，最後補買</li><li>含牛肉的食品請先確認能否帶回台灣；需保冷的請手提；回程托運限重 30 公斤</li></ul><div class="sub" style="margin-top:6px">各品項有無販售與價格，以現場為準。</div></div>';
 h+=SN.map(function(g,gi){return '<div class="card '+g.c+'"><h3>'+g.t+'</h3>'+g.i.map(function(n,i){var k=gi+"-"+i;return '<label class="ck"><input type="checkbox" data-s="'+k+'"'+(snSaved[k]?' checked':'')+'><span><b>'+n[0]+'</b>'+(function(){var d=[n[1],n[2]?'買：'+n[2]:''].filter(Boolean).join('｜');return d?'<br><span class="sub">'+d+'</span>':''})()+'</span></label>'}).join('')+'</div>'}).join('');
 $("snb").innerHTML=h}
-$("t-snack").innerHTML='<div class="chips" id="snc"><button data-v="list" class="on" style="background:var(--ye)">📋 清單</button><button data-v="pic" style="background:var(--aq)">🖼 圖片</button><button data-v="mine" style="background:var(--co)">✏️ 我的清單</button></div><div id="snb"></div>';snDraw();
-$("t-snack").onchange=function(e){var t=e.target;if(t.dataset.s!=null)snSaved[t.dataset.s]=t.checked;else if(t.dataset.ci!=null)snCus[+t.dataset.ci].d=t.checked;snSave()};
-$("t-snack").onclick=function(e){var t=e.target;if(t.dataset.v){snView=t.dataset.v;[].forEach.call($("snc").children,function(b){b.className=b.dataset.v==snView?"on":""});snDraw();return}if(t.id=="sna"){e.preventDefault();var v=$("sni").value.replace(/[<>&]/g,"").trim();if(v){snCus.push({n:v,q:($("snq")?$("snq").value.replace(/[<>&]/g,"").trim():""),d:false});snSave();snDraw()}}else if(t.dataset.del!=null){e.preventDefault();snCus.splice(+t.dataset.del,1);snSave();snDraw()}};
+$("t-snack").innerHTML='<div class="chips" id="snc"><button data-v="list" class="on" style="background:var(--ye)">📋 清單</button><button data-v="place" style="background:var(--gr)">📍 依地點</button><button data-v="pic" style="background:var(--aq)">🖼 圖片</button><button data-v="mine" style="background:var(--co)">✏️ 我的清單</button></div><div id="snb"></div>';snDraw();
+$("t-snack").onchange=function(e){var t=e.target;if(t.id=="snp"){if(t.files&&t.files[0])snImg(t.files[0],function(u){snPend=u;var pv=$("snpv");if(pv)pv.innerHTML=u?'<img alt="" src="'+u+'" style="width:40px;height:40px;object-fit:cover;border:3px solid #3E3A39;border-radius:8px">':""});return}if(t.id=="snpi"){if(t.files&&t.files[0]&&snPickIdx>=0)snImg(t.files[0],function(u){if(u&&snCus[snPickIdx]){snCus[snPickIdx].p=u;snSave();snDraw()}});return}if(t.dataset.tk!=null){snTeamToggle(t.dataset.tk,t.checked);return}if(t.id=="snn"){snName=t.value.trim();try{localStorage.setItem("hk-name",snName)}catch(x){}return}if(t.dataset.s!=null)snSaved[t.dataset.s]=t.checked;else if(t.dataset.ci!=null)snCus[+t.dataset.ci].d=t.checked;snSave()};
+$("t-snack").onclick=function(e){var t=e.target;if(t.dataset.v){snView=t.dataset.v;[].forEach.call($("snc").children,function(b){b.className=b.dataset.v==snView?"on":""});snDraw();return}if(t.dataset.pi!=null){e.preventDefault();snPickIdx=+t.dataset.pi;$("snpi").click();return}if(t.id=="snad"){e.preventDefault();snTeamAdd();return}if(t.dataset.tdel!=null){e.preventDefault();snTeamDel(t.dataset.tdel);return}if(t.id=="sna"){e.preventDefault();var v=$("sni").value.replace(/[<>&]/g,"").trim();if(v){snCus.push({n:v,q:($("snq")?$("snq").value.replace(/[<>&]/g,"").trim():""),p:snPend,d:false});snPend="";snSave();snDraw()}}else if(t.dataset.del!=null){e.preventDefault();snCus.splice(+t.dataset.del,1);snSave();snDraw()}};
 var HD={snack:"🍫 零食採購",spot:"📍 必訪景點",wx:"🌤 天氣預報",fly:"✈️ 航班資訊",plan:"🗓 行程總覽",food:"🍜 餐廳專區",stay:"🏨 住宿資訊",note:"🎒 出發須知"};TABS.forEach(function(x){$("t-"+x[0]).insertAdjacentHTML("afterbegin",'<h2 class="sh">'+HD[x[0]]+"</h2>")});
 $("nav").innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
 function tab(t){TABS.forEach(function(x){$("t-"+x[0]).className=x[0]===t?"on":""});[].forEach.call($("nav").children,function(b){b.className=b.dataset.t===t?"on":""});window.scrollTo(0,0)}
