@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <title>宏宏宏旅行團｜北海道冬季旅遊</title>
+<meta name="claude:search" content="Mobile trip guide for a 6-day winter trip to Hokkaido (Sapporo, Otaru, Asahikawa) for a group of 15. Tabs for flights, daily plans, sights, weather, restaurants, gift shopping, hotels and a packing checklist. Japanese picture-book look with snow, pastel colours and thick outlines.">
 <style>
 :root{--bg:#FFFCF6;--ink:#3E3A39;--sub:#5f5957;--co:#F2A497;--ye:#F6D27A;--aq:#A8D3E6;--gr:#B9DAA5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -90,6 +91,10 @@ header{display:flex;flex-direction:column;min-height:410px;min-height:calc(190px
 div.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}
 div.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--co)}
 .ck img{width:56px;height:56px;object-fit:cover;border:3px solid var(--ink);border-radius:10px;flex:none}
+.otg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.otg .card{margin:0;padding:10px 12px;border-radius:18px}
+.otn{display:inline-block;min-width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);text-align:center;line-height:18px;font-size:12px;margin-right:6px;background:#fff}
+.otk{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:6px 0 0}.otk i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);vertical-align:-1px;margin-right:4px;font-style:normal}
+.otr{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.otr h3{margin:0;font-size:16px}.oth{font-size:12px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -274,7 +279,102 @@ $("t-wx").innerHTML='<div id="wx"></div>';loadWx();setInterval(loadWx,18e5);
 var SPOTS=[["2/6","札幌","諏訪神社","16:30 到，商店至 17:00；來不及就直接去藻岩山","g"],["2/6","札幌","藻岩山夜景","17:30 市電到纜車入口站，上山看夜景","g"],["2/7","定山溪","定山溪雪景泛舟","11:30 體驗，可戴太陽眼鏡、手機帶掛繩","y"],["2/7","札幌","莫埃來沼公園","雪盆配日落，玻璃金字塔可入內","y"],["2/7","札幌","札幌雪祭會場","20:30 晚餐後逛逛，走回飯店","y"],["2/8","札幌","北海道神宮","10:00 抵達，可購買限量梅酒","r"],["2/8","小樽","麟友朝市","吃螃蟹","r"],["2/8","小樽","小樽水族館","13:00 海豚表演、13:20 企鵝遊行","r"],["2/8","小樽","小樽商店街・運河","玻璃屋、喝咖啡，看完運河點燈","r"],["2/8","札幌","摩天輪","21:00 晚餐後到樓上搭乘看夜景","r"],["2/9","砂川","砂川 Highway 休息站","11:00 上廁所、買零食","p"],["2/9","旭川","男山酒造","13:00 觀光、試飲、買紀念品","p"],["2/9","旭川","旭橋雪祭會場","17:00 冰雕、巨大溜滑梯、市集點心","p"],["2/9","旭川","平和通買物公園","晚上散步，感受雪祭氛圍","p"],["2/10","美瑛","白金青池","10:30 停留約 30 分，不去可留車上","g"],["2/10","美瑛","白鬚瀑布","11:00 停留約 30 分，不去可留車上","g"],["2/10","富良野","富良野 Snow Land","14:00 雪上摩托車、香蕉船、雪板，16 點閉門","g"],["2/10","札幌","札幌駅前","晚餐後散步拍照","g"]];
 var EM={"諏訪神社":"⛩️","藻岩山夜景":"🌃🚡","定山溪雪景泛舟":"🛶","莫埃來沼公園":"🛷🌇","札幌雪祭會場":"🧊❄️","北海道神宮":"⛩️🌲","麟友朝市":"🦀🐟","小樽水族館":"🐬🐧","小樽商店街・運河":"🏮🌉","摩天輪":"🎡🌃","砂川 Highway 休息站":"🚏🍦","男山酒造":"🍶🏭","旭橋雪祭會場":"🧊🛝","平和通買物公園":"🛍️❄️","白金青池":"💧🏔️","白鬚瀑布":"💧❄️","富良野 Snow Land":"🛷🍌","札幌駅前":"🚉📷"};
 var SPC={g:"#B9DAA5",y:"#F6D27A",r:"#F2A497",p:"#A8D3E6"};
-$("t-spot").innerHTML='<div id="sp">'+SPOTS.map(function(p){return '<div class="card" style="background:'+SPC[p[4]]+'">'+(PH[p[2]]?'<img class="ph" alt="" style="object-position:'+(PP[p[2]]||'50% 50%')+'" src="'+PH[p[2]]+'">':'<div class="eb">'+(EM[p[2]]||"📍")+'</div>')+'<div class="lab">'+p[0]+'・'+p[1]+'</div><h3>'+p[2]+'</h3><div class="sub">'+p[3]+'</div><div style="margin-top:6px"><a href="'+map(p[2]+" 北海道")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('')+'</div>';
+var spotHtml='<div id="sp">'+SPOTS.map(function(p){return '<div class="card" style="background:'+SPC[p[4]]+'">'+(PH[p[2]]?'<img class="ph" alt="" style="object-position:'+(PP[p[2]]||'50% 50%')+'" src="'+PH[p[2]]+'">':'<div class="eb">'+(EM[p[2]]||"📍")+'</div>')+'<div class="lab">'+p[0]+'・'+p[1]+'</div><h3>'+p[2]+'</h3><div class="sub">'+p[3]+'</div><div style="margin-top:6px"><a href="'+map(p[2]+" 北海道")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('')+'</div>';
+var OT1=[["淺草橋・下車點","先拍運河，再過馬路進堺町通","",""],["小樽浪漫館","平價玻璃小物","b","9:30–17:30"],["Souvenir Gallery OTARU","手帕、零錢包","b","10:00–17:00（六至 18:00）"],["山一山吹商店","小樽主題 T 恤、雜貨","b","9:30–18:30"],["こぶしや 小樽店","北海道零食一次買齊","r","9:00–18:00"],["小樽ふくろう","島柄長、吉卜力周邊","b","9:30–17:30"],["北菓樓 小樽本館","年輪蛋糕、泡芙","r","10:00–18:00"],["六花亭 小樽運河店","萊姆葡萄奶油夾心餅乾","r","10:00–18:00"],["LeTAO 本店","雙層起司蛋糕、巧克力","r","9:00–18:00"],["小樽音樂盒堂 本館","メルヘン交差點・蒸汽時鐘","b","9:00–18:00"]];
+var OT1D=["平價玻璃小物、貓咪玻璃珠飾品，適合大量分送","手帕、零錢包、和風小物","北海道、小樽主題 T 恤與雜貨","北海道經典零食，可用多種 QR 碼支付","島柄長小鳥、吉卜力周邊，可免稅","妖精之森年輪蛋糕、開拓米果；現場吃泡芙","萊姆葡萄奶油夾心餅乾；店內限定冰淇淋夾心","雙層起司蛋糕（需冷凍）；常溫選 Royal Montagne 巧克力","各式音樂盒，結帳時請店員加強包裝"];
+var OT2=[["大正硝子館 本店","b","9:00–19:00","大正時代老屋改建的玻璃老舖，手作杯盤、風鈴；可現場報名做玻璃珠（約 15 分）"],["小樽浪漫館","b","9:30–17:30","明治銀行老建築，平價玻璃小物、貓咪玻璃珠飾品，適合大量分送"],["かま栄 工場直売店","r","9:00–18:00","百年魚板老舖。必吃現炸「パンロール」麵包捲，蝦、花枝口味常提早賣完"],["Souvenir Gallery OTARU","b","10:00–17:00","手帕、零錢包、扇子等和風小物，2 樓可以喝咖啡"],["山一山吹商店","b","9:30–18:30","北海道、小樽主題 T 恤與雜貨"],["こぶしや 小樽店","r","9:00–18:00","北海道經典零食一次買齊，可用多種 QR 碼支付"],["北一硝子 三號館","b","9:00–18:00","小樽玻璃代名詞。附設「北一ホール」，167 盞油燈照明的咖啡廳"],["小樽ふくろう","b","9:30–17:30","島柄長小鳥、吉卜力等角色周邊，可免稅"],["北菓樓 小樽本館","r","10:00–18:00","買「妖精之森」年輪蛋糕、開拓米果；現場吃夢不思議泡芙"],["六花亭 小樽運河店","r","10:00–18:00","必買萊姆葡萄奶油夾心餅乾；店內限定冰淇淋夾心要現場吃"],["LeTAO 本店","r","9:00–18:00","雙層起司蛋糕需冷凍；常溫選 Royal Montagne 巧克力"],["銀の鐘 1號館","b","10:00–17:30","點咖啡蛋糕套餐，咖啡杯可以帶走；2 樓看得到蒸汽時鐘"],["小樽音樂盒堂 本館","b","9:00–18:00","三層樓音樂盒，3 樓有吉卜力、迪士尼款；請店員加強包裝"]];
+function otMap(){
+ var W=340,H=524,C={r:"#F2A497",b:"#A8D3E6"},sx=62,sy=96,dx=21,dy=40,P=[];
+ for(var k=0;k<10;k++)P.push([sx+dx*k,sy+dy*k]);
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;border:3px solid #3E3A39;border-radius:24px;background:#FFFCF6" role="img" aria-label="小樽運河伴手禮散步路線圖">';
+ svg+='<rect x="0" y="0" width="'+W+'" height="52" fill="#A8D3E6"/><path d="M0 52 H340" stroke="#3E3A39" stroke-width="3"/><path d="M0 36 H340" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".8"/>';
+ svg+='<text x="170" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#3E3A39" letter-spacing="4">小 樽 運 河</text>';
+ svg+='<path d="M'+P[0][0]+' '+P[0][1]+' L'+P[9][0]+' '+P[9][1]+'" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M'+P[0][0]+' '+P[0][1]+' L'+P[9][0]+' '+P[9][1]+'" stroke="#3E3A39" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>';
+ svg+='<path d="M'+P[9][0]+' '+P[9][1]+' L'+(P[9][0]+34)+' '+(P[9][1]+22)+'" stroke="#3E3A39" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/>';
+ svg+='<text x="26" y="'+(P[3][1]+8)+'" font-size="11" fill="#5f5957">堺町通 ↘</text>';
+ svg+='<g transform="translate(312,84)"><path d="M0 26 V2 M-6 9 L0 1 L6 9" stroke="#3E3A39" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#3E3A39">N</text></g>';
+ OT1.forEach(function(d,k){
+  var x=P[k][0],y=P[k][1],left=k>=8,tx=left?x-18:x+18,an=left?'end':'start',fill=k==0?'#F6D27A':C[d[2]];
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(k==0?13:11)+'" fill="'+fill+'" stroke="#3E3A39" stroke-width="2.5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="'+(k==0?11:12)+'" font-weight="700" fill="#3E3A39">'+(k==0?'起':k)+'</text>';
+  svg+='<text x="'+tx+'" y="'+(y-1)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="#3E3A39">'+d[0]+'</text><text x="'+tx+'" y="'+(y+13)+'" text-anchor="'+an+'" font-size="10" fill="#5f5957">'+d[1]+'</text>';
+ });
+ svg+='<text x="'+(W-8)+'" y="'+(P[9][1]+40)+'" text-anchor="end" font-size="11" font-weight="700" fill="#3E3A39">→ JR 南小樽站 步行約 7 分</text>';
+ return svg+'</svg>';
+}
+var otView="spot";
+function otHtml(){
+ var h='<div class="card y"><h3 style="margin:0">🛍 小樽運河 伴手禮地圖</h3><div class="sub">運河淺草橋下車，沿堺町通一路買到メルヘン交差點。步行約 1.2 km・約 20 分鐘（不含逛店）</div><div class="otk"><span><i style="background:#F2A497"></i>甜點・零食</span><span><i style="background:#A8D3E6"></i>雑貨・玻璃・音樂盒</span><span><i style="background:#F6D27A"></i>起點</span></div></div>';
+ h+=otMap();
+ h+='<div class="sub" style="margin:4px 2px 8px;font-size:12px">示意圖，非實際比例。營業時間僅供參考，出發前請再確認。</div>';
+ h+=otCards();
+ return h+otTips();
+}
+function otTips(){
+ return '<div class="card g" style="margin-top:12px"><h3 style="margin:0 0 4px">📌 逛街小提醒</h3><div style="font-size:14px;line-height:1.7"><b>營業時間：</b>多數店 17:30–18:00 打烊，冬天建議下午 4 點前買完<br><b>免稅：</b>單店同日消費滿 5,000 日圓可退稅，記得帶護照<br><b>帶回台灣：</b>含肉製品（肉乾、肉鬆、含肉調理包）不能帶<br><b>回程：</b>音樂盒堂步行約 7 分到 JR 南小樽站；回運河約 15 分</div></div>';
+}
+function otCards(){
+ var h='<div class="card y"><h3 style="margin:0">🛒 店家介紹＆必買</h3><div class="sub">13 間店，標出營業時間與必買重點</div></div>';
+ h+=OT2.map(function(d,k){return '<div class="card" style="background:'+(d[1]=='r'?'#F2A497':'#A8D3E6')+'"><div class="otr"><h3><span class="otn">'+(k+1)+'</span>'+d[0]+'</h3><span class="oth">🕒 '+d[2]+'</span></div><div style="font-size:14px;margin-top:4px">'+d[3]+'</div><div style="margin-top:6px"><a href="'+map(d[0]+" 小樽")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('');
+ return h;
+}
+var SHOWS=[["🐬 小樽水族館 表演","2/8 13:00 起","2/8 行程 12:50 抵達小樽水族館，下午有兩場表演。",[["13:00","海豚表演"],["13:20","企鵝遊行"]],"小樽水族館","表演時間"],["♨️ 小樽蒸汽時鐘","每 15 分鐘","位於小樽音樂盒堂本館前（童話路口），每 15 分鐘會噴出蒸汽並吹奏報時旋律，每整點則會有較響亮與完整的報時演奏。",[["報時頻率","每 15 分鐘（:00、:15、:30、:45）噴煙與奏樂，整點報時聲響與樂曲較長。"],["戶外開放","屬於戶外地標，全年全天皆可前往欣賞；建議提前 5～10 分鐘到場卡位拍照。"],["小提醒","汽笛聲響較大，帶小朋友時避免站得太近正下方；冬天或起風時蒸汽容易飄向鏡頭。"]],"小樽蒸汽時鐘"]];
+function showHtml(){
+ var h='<div class="card r"><h3 style="margin:0">🎭 特色表演</h3><div class="sub">旅途中可以看的表演與活動</div></div>';
+ if(!SHOWS.length)return h+'<div class="card"><div class="sub">內容整理中，敬請期待 ❄️</div></div>';
+ return h+SHOWS.map(function(d){return '<div class="card" style="background:#F6D27A"><div class="otr"><h3>'+d[0]+'</h3><span class="oth">🕒 '+d[1]+'</span></div><div style="font-size:14px;margin-top:4px">'+d[2]+'</div><div style="margin-top:8px"><b style="font-size:14px">'+(d[5]||'報時與參觀重點')+'</b></div>'+d[3].map(function(x){return '<div class="tip"><b>'+x[0]+'：</b>'+x[1]+'</div>'}).join('')+'<div style="margin-top:8px"><a href="'+map(d[4]+" 小樽")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('');
+}
+var AC={r:"#F2A497",b:"#A8D3E6",k:"#3E3A39"};
+function an(n,t){return '<span class="otn" style="background:'+AC[t]+';color:'+(t=='k'?'#fff':'#3E3A39')+'">'+n+'</span>'}
+var AIR=[["國內線 2F・Shopping World（安檢前）",[[1,"KINOTOYA","r","8:00–20:00","現烤起司塔，機場甜點伴手禮人氣第 1；店內有烘烤工房"],[2,"北菓樓 新千歲機場店","r","8:00–20:00","機場限定杯裝泡芙「夢風船」、北海道開拓米果"],[3,"Snow Shop","b","7:00–20:30","白色戀人等北海道經典伴手禮，選擇很多"],[4,"JAL PLAZA","b","7:10–20:00","機場唯一的白色戀人霜淇淋（11:00–18:00）；也買得到六花亭奶油夾心餅乾"],[5,"道產子產直市場","b","各店不同","海鮮、乳製品、農產品等北海道特產區"]]],["國內線 2F・Sweets Avenue",[[6,"ROYCE' 新千歲機場店","r","8:00–19:30","生巧克力、洋芋片巧克力，也有季節限定口味"],[7,"LeTAO 小樽洋菓子舖","r","8:00–20:00","雙層起司蛋糕；機場限定巧克力點心 Maaru Blanchère"],[8,"Snaffle's・花畑牧場 等","r","各店不同","更多北海道甜點品牌集中在這一區"]]],["連絡設施 3F",[[9,"ROYCE 巧克力世界","k","8:30–17:30","隔著玻璃看巧克力製作；限定 Pop 巧克力小盒、現烤麵包"],[10,"哆啦A夢・Hello Kitty 樂園","k","各設施不同","主題遊樂區與周邊商店，帶小孩很適合"]]],["國內線 3F",[[11,"美食世界・北海道拉麵道場","k","各店不同","上飛機前吃一碗北海道拉麵"]]],["國際線 3F（安檢後）",[[12,"DUTY FREE SHOP","k","依航班時間","安檢後的免稅店，也買得到 LeTAO Maaru Blanchère"]]]];
+function airHtml(){
+ var h='<div class="card y"><h3 style="margin:0">🛫 新千歲機場 伴手禮地圖</h3><div class="sub">伴手禮店集中在國內線 2F，而且在安檢前。搭國際線回台灣：先逛完再進安檢</div><div class="otk"><span><i style="background:#F2A497"></i>甜點</span><span><i style="background:#A8D3E6"></i>綜合伴手禮・市場</span><span><i style="background:#3E3A39"></i>美食・娛樂・免稅</span></div></div>';
+ var fc=function(t,b,st){return '<div class="card" style="margin:0;padding:8px 9px;border-radius:14px;font-size:12px;line-height:1.5;'+(st||'')+'"><b>'+t+'</b><div style="margin-top:3px">'+b+'</div></div>'};
+ h+='<div class="sh2" style="font-weight:700;margin:12px 2px 4px">樓層一覽</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:left"><div style="text-align:center;font-size:12px;font-weight:700">國內線航廈</div><div style="text-align:center;font-size:12px;font-weight:700">連絡設施</div><div style="text-align:center;font-size:12px;font-weight:700">國際線航廈</div>'
+ +fc('3F',an(11,'k')+'拉麵道場・美食')
+ +fc('3F',an(9,'k')+'ROYCE 巧克力世界<br>'+an(10,'k')+'哆啦A夢・Kitty')
+ +fc('3F 出境','出境大廳・安檢<br>'+an(12,'k')+'免稅店（安檢後）')
+ +fc('2F ★ 主要購物區','Shopping World 約 100 家・安檢前<br><span style="color:#c0452f">①–⑧ 都在這裡</span>','background:#FBE3DE;border-color:#c0452f')
+ +fc('2F','連絡通道<br>往返國內線⇄國際線','background:#F4FAFD')
+ +fc('2F 入境','入境大廳','background:#F4FAFD')+'</div>';
+ h+='<div class="sh2" style="font-weight:700;margin:14px 2px 4px">國內線 2F 購物重點</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+ +'<div class="card" style="margin:0;background:#fff;padding:10px 12px;font-size:13px;line-height:2"><b>Shopping World</b><br>'+an(1,'r')+'KINOTOYA 起司塔<br>'+an(2,'r')+'北菓樓<br>'+an(3,'b')+'Snow Shop<br>'+an(4,'b')+'JAL PLAZA<br>'+an(5,'b')+'道產子產直市場</div>'
+ +'<div class="card" style="margin:0;background:#FBE3DE;padding:10px 12px;font-size:13px;line-height:2"><b style="color:#c0452f">Sweets Avenue</b><br><span style="font-size:11px;color:#c0452f">靠近連絡通道</span><br>'+an(6,'r')+"ROYCE'<br>"+an(7,'r')+'LeTAO<br>'+an(8,'r')+"Snaffle's・花畑牧場</div></div>"
+ +'<div style="background:#3E3A39;color:#fff;border-radius:14px;text-align:center;padding:6px;margin-top:8px;font-size:13px;font-weight:700">往國際線 ↓</div>';
+ h+='<div class="card g" style="margin-top:14px"><h3 style="margin:0 0 6px">🧭 國際線出發建議路線</h3>'+[["國際線櫃檯","辦好報到、托運行李"],["走連絡通道到國內線 2F","買伴手禮，需冷藏的最後買"],["有空上 3F","ROYCE 巧克力世界 17:30 關門"],["回國際線 3F 過安檢","安檢後只剩免稅店，選擇較少"]].map(function(d,k){return '<div style="margin-top:6px">'+an(k+1,'k')+'<b>'+d[0]+'</b><div class="sub" style="margin-left:28px">'+d[1]+'</div></div>'}).join('')+'</div>';
+ h+='<div class="sub" style="margin:4px 2px 8px;font-size:12px">區域示意圖，店家實際位置以現場樓層圖為準。</div>';
+ h+='<div class="card y"><h3 style="margin:0">🛒 店家介紹＆必買</h3><div class="sub">12 間店，標出營業時間與必買重點</div></div>';
+ AIR.forEach(function(g){h+='<div style="font-weight:700;margin:12px 2px 2px;color:#2f6f8f">'+g[0]+'</div>'+g[1].map(function(d){return '<div class="card" style="background:'+(d[2]=='r'?'#F2A497':d[2]=='b'?'#A8D3E6':'#fff')+'"><div class="otr"><h3>'+an(d[0],d[2])+d[1]+'</h3><span class="oth">🕒 '+d[3]+'</span></div><div style="font-size:14px;margin-top:4px">'+d[4]+'</div></div>'}).join('')});
+ h+='<div class="card g" style="margin-top:12px"><h3 style="margin:0 0 4px">📌 逛街小提醒</h3><div style="font-size:14px;line-height:1.7"><b>營業時間：</b>多數店約 8:00–20:00；ROYCE 巧克力世界 17:30 關門<br><b>冷藏品：</b>巧克力、起司蛋糕需冷藏，可問店家保冷袋<br><b>液體：</b>果醬、醬料手提上機受 100ml 限制，請托運<br><b>帶回台灣：</b>含肉製品（肉乾、肉鬆、含肉調理包）不能帶<br><b>免稅：</b>單店同日滿 5,000 日圓可退稅，記得帶護照</div></div><div class="sub" style="margin:4px 2px;font-size:12px">營業時間僅供參考，出發前請到新千歲機場官網確認。</div>';
+ return h;
+}
+var TAN=[["購物・伴手禮",[[2,"moyuk SAPPORO","b","10:00–22:00","商店街轉角的商場，有 AOAO 水族館、Loft，地下直通 Pole Town 地下街"],[3,"MEGA 唐吉訶德 狸小路本店","b","24 小時","藥妝、零食、伴手禮一次買齊，可免稅；清晨或深夜人最少"],[4,"Tanukiya 伴手禮店","b","9:30–21:30","白色戀人、ROYCE 等北海道伴手禮；2 樓有磁鐵、明信片"],[5,"こぶしや 札幌店","b","9:00–22:00","島柄長、北海道限定角色周邊，薯條三兄弟等經典零食"]]],["深夜聖代（シメパフェ）",[[6,"Parfaiteria miL（ミル）","r","18:00–24:00（五、六至 2:00）","離狸小路最近，就在 5 丁目旁的地下 B1；店員會用英文介紹每一層"],[7,"Parfaiteria PaL（パル）","r","18:00–24:00（五、六至 2:00）","札幌深夜聖代的代表店，在 6F；聖代可搭配香檳或調酒點套餐"],[8,"夜パフェBAR &VIGO","r","18:00–1:00（五、六 2:00）","靠近薄野站的小酒吧型聖代店，座位少，常要等一下"],[9,"夜パフェ専門店 ななかま堂64","r","18:00–24:00（五、六至 2:00）","PaL 的姊妹店，位置偏南、人通常比較少；有英文菜單"],[10,"Parfait Shop NANAKAMADOU","r","18:00–24:00（五、六至 2:00）","每款都用北海道當主題（棕熊、北大銀杏道等），評價很高但常要排很久"]]],["景點",[[1,"本陣狸大明神社","k","依狸COMICHI 營業時間","狸小路的守護神社，在狸COMICHI 裡；摸狸貓像的不同部位祈求不同願望"]]]];
+function tanMap(){
+ var red='#c0452f';
+ var L={2:[7,"Parfaiteria PaL","深夜聖代代表店・6F","2丁目往南 約 3 分"],3:[8,"夜パフェBAR &VIGO","小酒吧型聖代店","3丁目往南 約 3 分"],4:[9,"ななかま堂64","PaL 姊妹店・人較少","4丁目往南 約 6 分"],5:[10,"NANAKAMADOU","北海道主題聖代","5丁目往南 約 3 分"]};
+ var R={2:[[1,"k","本陣狸大明神社","狸貓神社・在狸COMICHI 內"]],3:[[2,"b","moyuk SAPPORO","AOAO 水族館・Loft"]],4:[[3,"b","MEGA 唐吉訶德","24 小時・免稅"],[4,"b","Tanukiya 伴手禮","白色戀人・ROYCE"],[5,"b","こぶしや 札幌店","角色周邊・薯條三兄弟"]],5:[[6,"r","Parfaiteria miL","深夜聖代・地下 B1"]],6:[[0,"","6–7 丁目","古著店、在地小店，比較安靜好逛"]]};
+ var rows='';
+ for(var n=1;n<=7;n++){
+  var l=L[n]?'<div style="display:flex;align-items:center;gap:4px"><div style="font-size:12px;line-height:1.35;text-align:left">'+an(L[n][0],'r')+'<b>'+L[n][1]+'</b><div class="sub" style="font-size:11px;margin-left:28px">'+L[n][2]+'</div><div style="font-size:11px;font-weight:700;color:'+red+';margin-left:28px">'+L[n][3]+'</div></div><div style="flex:1;min-width:8px;border-top:2px dashed '+red+'"></div></div>':'';
+  var r=(R[n]||[]).map(function(d){return '<div style="display:flex;align-items:flex-start;gap:2px;margin:3px 0">'+(d[0]?an(d[0],d[1]):'')+'<div style="font-size:12px;line-height:1.35"><b>'+d[2]+'</b><div class="sub" style="font-size:11px">'+d[3]+'</div></div></div>'}).join('');
+  rows+='<div style="display:flex;align-items:center;justify-content:flex-end;padding:6px 0">'+l+'</div><div style="display:flex;align-items:center;justify-content:center;border:2px solid #3E3A39;border-radius:12px;background:#fff;font-size:12px;font-weight:700;min-height:'+(n==4?112:n==1||n>=6?58:68)+'px;margin:3px 0">'+n+'丁目</div><div style="display:flex;flex-direction:column;justify-content:center;padding:4px 0">'+r+'</div>';
+ }
+ return '<div style="text-align:center;font-weight:700;font-size:13px;margin:10px 0 2px">↑ 東</div><div style="display:grid;grid-template-columns:38% 46px 1fr;column-gap:4px;align-items:stretch">'+rows+'</div><div style="text-align:center;font-weight:700;font-size:13px;margin:2px 0 6px">↓ 西</div>';
+}
+function tanHtml(){
+ var h='<div class="card y"><h3 style="margin:0">🦝 狸小路 必逛地圖</h3><div class="sub">1～7 丁目約 900 公尺的有頂商店街，下雪也能逛。逛完去吃札幌深夜聖代</div><div class="otk"><span><i style="background:#F2A497"></i>深夜聖代</span><span><i style="background:#A8D3E6"></i>購物・伴手禮</span><span><i style="background:#3E3A39"></i>景點</span></div></div>';
+ h+='<div class="card" style="background:#fff;padding:6px 10px">'+tanMap()+'</div><div class="sub" style="margin:4px 2px 8px;font-size:12px">示意圖，非實際比例。</div>';
+ h+='<div class="card y"><h3 style="margin:0">🛒 店家介紹＆必逛必吃</h3><div class="sub">10 個地點，標出營業時間與重點</div></div>';
+ TAN.forEach(function(g){h+='<div style="font-weight:700;margin:12px 2px 2px;color:#2f6f8f">'+g[0]+'</div>'+g[1].map(function(d){return '<div class="card" style="background:'+(d[2]=='r'?'#F2A497':d[2]=='b'?'#A8D3E6':'#fff')+'"><div class="otr"><h3>'+an(d[0],d[2])+d[1]+'</h3></div><div style="font-size:14px;margin-top:4px">'+d[4]+'</div><div class="oth" style="margin-top:4px">🕒 '+d[3]+'</div><div style="margin-top:6px"><a href="'+map(d[1]+" 札幌 狸小路")+'" target="_blank" rel="noopener">開啟地圖 →</a></div></div>'}).join('')});
+ h+='<div class="card g" style="margin-top:12px"><h3 style="margin:0 0 4px">📌 逛街小提醒</h3><div style="font-size:14px;line-height:1.7"><b>最佳時段：</b>很多店 10 點後才開，傍晚到晚上最熱鬧<br><b>深夜聖代：</b>18:00 開門，晚上 8～10 點最多人；12 月有冬季限定款<br><b>唐吉訶德：</b>24 小時營業，清晨或深夜去不用排結帳<br><b>免稅：</b>單店同日滿 5,000 日圓可退稅，記得帶護照<br><b>帶回台灣：</b>含肉製品（肉乾、肉鬆、含肉調理包）不能帶</div></div><div class="sub" style="margin:4px 2px;font-size:12px">營業時間僅供參考，出發前請再確認。</div>';
+ return h;
+}
+function spotDraw(){
+ $("spb").innerHTML=otView=="spot"?spotHtml:otView=="show"?showHtml():otView=="air"?airHtml():otView=="tan"?tanHtml():otHtml();
+ [].forEach.call($("spc").children,function(b){b.className=b.dataset.v==otView?"on":""});
+}
+$("t-spot").innerHTML='<div class="chips" id="spc"><button data-v="spot" class="on" style="background:var(--gr)">📍 景點</button><button data-v="map" style="background:var(--ye)">🗺 小樽伴手禮地圖</button><button data-v="tan" style="background:var(--gr)">🦝 狸小路必逛地圖</button><button data-v="air" style="background:var(--aq)">🛫 新千歲機場伴手禮</button><button data-v="show" style="background:var(--co)">🎭 特色表演</button></div><div id="spb"></div>';
+$("t-spot").onclick=function(e){var t=e.target;if(t.dataset&&t.dataset.v){otView=t.dataset.v;spotDraw()}};
+spotDraw();
 var SN=[
 {t:"🍪 六花亭",c:"r",i:[["冰點下41℃","","六花亭（小樽運河店、機場）"],["萊姆葡萄餅乾","","六花亭（小樽運河店、機場）"],["草莓巧克力","","六花亭（小樽運河店、機場）"],["酒糖","","六花亭（小樽運河店、機場）"],["雪の大地","小樽店","六花亭小樽店"]]},
 {t:"🍎 札幌農學校",c:"y",i:[["牛奶餅乾","","札幌農學校（機場 2F）"],["起司蛋糕","","札幌農學校（機場 2F）"],["蘋果塔","","札幌農學校（機場 2F）"]]},
